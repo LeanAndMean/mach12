@@ -80,4 +80,4 @@ After delivering your answer, call `report_scramjet_command_status`: summarize t
 - `fresh_session`: `false`
 - `reason`: "Independently assess the candidate tests in the current session before committing accepted proofs."
 
-If validation or publication did not complete, report `blocked` or `incomplete`; the forced assessment must not run.
+If validation or publication did not complete, do not report `completed`: that runs the forced assessment. Say what stopped it and ask the user with `get_scramjet_user_input` whether to try again another way or stop; when they want to stop, report `status: "abandoned"`, which they confirm and after which no next step runs.

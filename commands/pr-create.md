@@ -111,9 +111,9 @@ Handle the result precisely:
 
 After successful creation, report the PR number, URL, and whether the published body links one issue or is unlinked.
 
-After delivering your answer, call `report_scramjet_command_status`: summarize the work you performed in `summary`. Report `status: "incomplete"` if the user cancelled. Reserve `status: "completed"` for a successfully created PR and include these selector-visible next steps in order:
+After delivering your answer, call `report_scramjet_command_status`: summarize the work you performed in `summary`. For a successfully created PR, report `status: "completed"` with these selector-visible next steps in order:
 
 1. `message`: `/mach12:pr-review <pr-number>`, `fresh_session`: `true`; `reason`: the PR was created with its complete verified body and is ready for automated static review.
 2. `message`: `/mach12:pr-validation <pr-number>`, `fresh_session`: `true`; `reason`: use the slower, opt-in executable-behavior path when the PR's behavioral risk warrants test-driven regression hunting.
 
-Recommend the path best supported by the completed PR's actual change risk and evidence: ordinary review for the common static-review path, or executable validation when behavioral risk warrants a test-driven challenge. If creation failed or work could not finish, report the matching `blocked` or `incomplete` status. If user input is needed, use `get_scramjet_user_input` instead of reporting status.
+Recommend the path best supported by the completed PR's actual change risk and evidence: ordinary review for the common static-review path, or executable validation when behavioral risk warrants a test-driven challenge. If the user cancelled, creation failed or work could not finish, report `status: "completed"` with no `next_steps`, the summary saying what did not finish and why (`completed` means the command's part is over, not that it succeeded). If user input is needed, use `get_scramjet_user_input` instead of reporting status.

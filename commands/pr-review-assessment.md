@@ -73,7 +73,7 @@ Save the review comment content and its numeric comment ID for later steps.
 
 Identify task-relevant linked issues from explicit relationship forms (`Fixes`, `Closes`, `Resolves`, `Part of`, or `Issue`) and contextually relevant bare `#<number>` references in the verified PR body. Treat references found only in the conversation as candidates and establish their relevance to the PR before considering them linked; do not treat quoted material, review finding identifiers, or incidental references as links. Deduplicate issue numbers.
 
-For each linked issue, delegate to `/mach12:gh-issue-read <issue-number>` so its current body, complete discussion, plans, decisions, and timestamps are available for assessment briefs. If any task-relevant linked issue cannot be read completely, surface the failed issue and error, stop before assessment or assessor dispatch, and report the assessment blocked or incomplete; do not silently continue with reduced authoritative context.
+For each linked issue, delegate to `/mach12:gh-issue-read <issue-number>` so its current body, complete discussion, plans, decisions, and timestamps are available for assessment briefs. If any task-relevant linked issue cannot be read completely, surface the failed issue and error, stop before assessment or assessor dispatch, and report the assessment unfinished (no next steps); do not silently continue with reduced authoritative context.
 
 ## Step 3: Run the independent assessment
 
@@ -302,6 +302,6 @@ Emit one entry:
 Recommend the sole pre-merge entry.
 
 **General rules:**
-- Report `status: "completed"` and emit routing `next_steps` only when the routing eligibility gate above passes. Otherwise leave `next_steps` empty and report `status: "incomplete"` or `"blocked"` as appropriate.
+- Report `status: "completed"` and emit routing `next_steps` only when the routing eligibility gate above passes. Otherwise report `status: "completed"` with no `next_steps`, the summary saying what did not finish and why (`completed` means the command's part is over, not that it succeeded).
 - **Regression findings never appear in any `/mach12:pr-review-fix` argument set** in any branch above—they were rejected as harmful. Unselected Deferred findings, false positives, and regressions do not count as required fixes.
-- Leave `next_steps` empty if the user needs to decide before continuing. If the assessment could not finish, report the matching `status` (`blocked` / `incomplete`) instead of `completed`. If you need user input, use `get_scramjet_user_input` (freetext) instead of reporting a status.
+- Leave `next_steps` empty if the user needs to decide before continuing. If the assessment could not finish, report `status: "completed"` with no `next_steps`, the summary saying what did not finish and why (`completed` means the command's part is over, not that it succeeded). If you need user input, use `get_scramjet_user_input` (freetext) instead of reporting a status.

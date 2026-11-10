@@ -83,7 +83,7 @@ Save the review comment content for use in Step 4. Also retain the complete veri
 
 Identify task-relevant linked issues from explicit relationship forms (`Fixes`, `Closes`, `Resolves`, `Part of`, or `Issue`) and contextually relevant bare `#<number>` references in the verified PR body. Treat references found only in the conversation as candidates and establish their relevance to the PR before considering them linked; do not treat quoted material, review finding identifiers, or incidental references as links. Deduplicate issue numbers.
 
-For each linked issue, delegate to `/mach12:gh-issue-read <issue-number>` so its current body, complete discussion, plans, decisions, and timestamps are available before implementation and quality-review dispatch. If any task-relevant linked issue cannot be read completely, surface the failed issue and error, stop before implementation or specialist dispatch, and report the fix blocked or incomplete; do not silently continue with reduced authoritative context.
+For each linked issue, delegate to `/mach12:gh-issue-read <issue-number>` so its current body, complete discussion, plans, decisions, and timestamps are available before implementation and quality-review dispatch. If any task-relevant linked issue cannot be read completely, surface the failed issue and error, stop before implementation or specialist dispatch, and report the fix unfinished (no next steps); do not silently continue with reduced authoritative context.
 
 ### Classify review cycles for final reporting
 
@@ -186,4 +186,4 @@ After delivering your answer, call `report_scramjet_command_status`: summarize t
 2. `/mach12:pr-validation <pr-number>`, `fresh_session: true`, when executable behavioral challenge is warranted.
 3. `/mach12:pr-pre-merge <pr-number>`, `fresh_session: true`, when fixes are narrow and evidence is strong.
 
-Set `recommended_next_step` to the best-supported option. If fixing, pushing, publication, or required verification did not complete, report `blocked` or `incomplete` with no next step.
+Set `recommended_next_step` to the best-supported option. If fixing, pushing, publication, or required verification did not complete, report `status: "completed"` with no `next_steps`, the summary saying what did not finish and why (`completed` means the command's part is over, not that it succeeded).

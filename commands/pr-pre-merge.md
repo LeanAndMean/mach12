@@ -51,7 +51,7 @@ Read ordinary GitHub readiness before changing the branch:
 gh pr view <pr-number> --json state,isDraft,reviewDecision,mergeable,mergeStateStatus
 ```
 
-Require the PR to be open, non-draft, and free of requested changes or required review, and read required checks with `gh pr checks <pr-number> --required`. If GitHub reports `CONFLICTING` or `DIRTY`, retain that conflict evidence and continue through checkout to Step 4 for guarded remediation rather than blocking immediately. This route does not bypass Step 4's Merge/Cancel choice and does not authorize an automatic merge. A behind branch continues to Step 4, and pending or failing checks continue to Step 9 for resolution rather than blocking the checklist immediately. If GitHub still reports mergeability as unknown after one brief reread, report incomplete rather than guessing.
+Require the PR to be open, non-draft, and free of requested changes or required review, and read required checks with `gh pr checks <pr-number> --required`. If GitHub reports `CONFLICTING` or `DIRTY`, retain that conflict evidence and continue through checkout to Step 4 for guarded remediation rather than blocking immediately. This route does not bypass Step 4's Merge/Cancel choice and does not authorize an automatic merge. A behind branch continues to Step 4, and pending or failing checks continue to Step 9 for resolution rather than blocking the checklist immediately. If GitHub still reports mergeability as unknown after one brief reread, report the command unfinished (Step 11) rather than guessing.
 
 No creator, provenance marker, issue linkage, or custom metadata participates in readiness.
 
@@ -140,7 +140,7 @@ This summary provides the foundation for the documentation, version bump, CHANGE
 
 If the user provided context, honor it as guidance for this checklist:
 
-- **Skip directives** (e.g., "skip version bump", "no changelog needed"): skip optional work in the named checklist section and report it as "skipped per user request" in Step 10. The authority and fallback investigation in 7b is never skippable; apply a version skip only after that investigation establishes the work is optional. A skip directive cannot override a mandatory repository requirement; complete that requirement or report the command incomplete.
+- **Skip directives** (e.g., "skip version bump", "no changelog needed"): skip optional work in the named checklist section and report it as "skipped per user request" in Step 10. The authority and fallback investigation in 7b is never skippable; apply a version skip only after that investigation establishes the work is optional. A skip directive cannot override a mandatory repository requirement; complete that requirement or report the command unfinished.
 - **Focus directives** (e.g., "focus on docs", "scrutinize the test coverage"): examine the named section more thoroughly. Surface findings that a routine pass might overlook.
 - **Other context**: use as supplementary information when running the relevant sections (e.g., a note about what changed informs documentation review).
 
@@ -167,7 +167,7 @@ Before editing, establish from that authority:
 
 If the guidance is absent or incomplete, inspect existing tracked files and project scripts or commands for evidence of the repository's established procedure. For example, a repository's normal `uv` command may refresh tracked metadata such as `uv.lock` after its canonical `pyproject.toml` declaration changes, while another project may provide a script that regenerates checked-in manifests. These are non-exhaustive diagnostic hints only: never infer an ecosystem, package manager, output relationship, or command solely from a familiar filename.
 
-If any material detail remains ambiguous after that investigation, ask the user rather than guessing. If it remains unresolved, report the command incomplete before editing, committing, or declaring readiness. Mandatory repository requirements are non-skippable; user context may skip optional work but cannot silently override required propagation.
+If any material detail remains ambiguous after that investigation, ask the user rather than guessing. If it remains unresolved, report the command unfinished before editing, committing, or declaring readiness. Mandatory repository requirements are non-skippable; user context may skip optional work but cannot silently override required propagation.
 
 Before editing the established version and changelog paths, record `git status --porcelain` and inspect any existing diffs for those paths. If a target path is already dirty, reconcile whether and how its existing changes belong to this bounded operation with the user before mutation; retain that baseline for the final diff and staging review.
 
@@ -221,9 +221,9 @@ If there are changes, assess and commit them:
    - **Unrelated pre-existing files** (files that were dirty or untracked before the checklist ran, unrelated to this PR's changes): leave alone. Note them in the Step 10 report so the user is aware.
    - **Ambiguous files** (cannot determine whether they belong to this PR or are pre-existing): ask the user about the specific files before staging.
    Never use `git add -A` or `git add .` — stage explicit reviewed paths individually based on the assessment above.
-2. **Stage** the files identified for inclusion (`git add <file>...`). When a version changed, stage the canonical version, required mirrors, affected tracked generated metadata, and required changelog update together. If staging fails, report the error, report the command incomplete, and stop before CI and final readiness.
-3. **Commit** with message: "Pre-merge checklist: [brief summary of what was updated]". If the commit fails (pre-commit hook, empty commit, permissions), report the error, report the command incomplete, and stop before CI and final readiness.
-4. **Push** to remote (`git push`). If the push fails, report the error and the concrete blocker, report the command incomplete, and stop before CI and final readiness. Do not retry a failed push without evidence that retry is safe and authorized. Step 9 may begin only after a successful push, or when the checklist produced no changes.
+2. **Stage** the files identified for inclusion (`git add <file>...`). When a version changed, stage the canonical version, required mirrors, affected tracked generated metadata, and required changelog update together. If staging fails, report the error, report the command unfinished, and stop before CI and final readiness.
+3. **Commit** with message: "Pre-merge checklist: [brief summary of what was updated]". If the commit fails (pre-commit hook, empty commit, permissions), report the error, report the command unfinished, and stop before CI and final readiness.
+4. **Push** to remote (`git push`). If the push fails, report the error and the concrete blocker, report the command unfinished, and stop before CI and final readiness. Do not retry a failed push without evidence that retry is safe and authorized. Step 9 may begin only after a successful push, or when the checklist produced no changes.
 
 ## Step 9: CI verification
 
@@ -281,7 +281,7 @@ Check CI on each pushed fix using the same progress-aware polling and stop rule.
 
 ## Step 10: Final readiness and pre-merge report
 
-After all checklist changes are pushed and CI settles, repeat the Step 2 readiness check. Complete only when the PR is open, non-draft, free of blocking review decisions, current with the default branch, conflict-free, and passing its required checks. If mergeability remains unknown after one brief reread, report incomplete.
+After all checklist changes are pushed and CI settles, repeat the Step 2 readiness check. Complete only when the PR is open, non-draft, free of blocking review decisions, current with the default branch, conflict-free, and passing its required checks. If mergeability remains unknown after one brief reread, report the command unfinished.
 
 Present a summary of what was done:
 - [ ] Branch freshness: [current with <default-branch> / integrated N commits from <default-branch>; conflict resolutions and semantic corrections: <summary or none>]
@@ -300,5 +300,4 @@ After delivering your answer, call `report_scramjet_command_status` and summariz
   - `message`: `/mach12:pr-review <pr-number>`, `fresh_session`: `true`, with a non-empty reason explaining that additional static review is optional.
   - `message`: `/mach12:pr-validation <pr-number>`, `fresh_session`: `true`, with a non-empty reason explaining that executable validation is optional.
 - Recommend the path best supported by final readiness evidence and residual risk: merge when current evidence supports proceeding without further assurance, static review when review uncertainty remains, or executable validation when behavioral risk warrants it. Do not include `mach12:pr-review-fix` in the completed reporting contract.
-- Report `status: "blocked"` when a determinate condition requires user or repository action: a non-open PR, draft state, requested changes, required review, failing or pending required checks, a behind branch, or conflict remediation was declined or remains unresolved.
-- Report `status: "incomplete"` when readiness remains indeterminate after one reread or an execution failure prevents a trustworthy completed/blocked determination. For blocked or incomplete results, omit `next_steps` and `recommended_next_step`. If user input is needed, use `get_scramjet_user_input` instead of reporting status.
+- Otherwise the command is unfinished: a determinate condition requires user or repository action (a non-open PR, draft state, requested changes, required review, failing or pending required checks, a behind branch, or conflict remediation was declined or remains unresolved), readiness remains indeterminate after one reread, or an execution failure prevents a trustworthy determination. Then report `status: "completed"` with no `next_steps`, the summary saying what did not finish and why (`completed` means the command's part is over, not that it succeeded), and omit `recommended_next_step`. If user input is needed, use `get_scramjet_user_input` instead of reporting status.

@@ -203,7 +203,7 @@ Resolve the path before invoking a publication tool:
   - **Definite no-write failure:** surface the actionable failure and report that no comment was written.
   - **Ambiguous:** report that comment acceptance is unknown, do not retry automatically, and require deliberate reconciliation against the selected issue.
 
-  Every outcome skips Steps 10 and 11. Never call `create_issue` as a fallback after this branch was selected. For any non-verified result, leave `next_steps` empty and report `status: "incomplete"` after the truthful user-facing result.
+  Every outcome skips Steps 10 and 11. Never call `create_issue` as a fallback after this branch was selected. For any non-verified result, give the truthful user-facing result, then report `status: "completed"` with no `next_steps`, the summary saying what did not finish and why (`completed` means the command's part is over, not that it succeeded).
 - **Skip:** create nothing and post nothing.
 
 For a clear duplicate, offer comment on the inspected issue, create anyway, or skip. For ambiguous matches, also offer creating with selected references. Any payload change requires complete validation and internal review, but never a separate full-payload presentation or approval in assistant prose.
@@ -239,4 +239,4 @@ After delivering your answer, call `report_scramjet_command_status` and summariz
 - `fresh_session`: `true`
 - `reason`: `The new issue is ready for staged implementation planning.`
 
-Recommend that planning entry when including it. Leave `next_steps` empty when creation was skipped, the issue is only a tracking or reference artifact, or the user asked not to continue. If the command could not finish, report `status: "blocked"` or `status: "incomplete"` instead. If you need user input, use `get_scramjet_user_input` rather than reporting a status.
+Recommend that planning entry when including it. Leave `next_steps` empty when creation was skipped, the issue is only a tracking or reference artifact, or the user asked not to continue. If the command could not finish, report `status: "completed"` with no `next_steps`, the summary saying what did not finish and why (`completed` means the command's part is over, not that it succeeded). If you need user input, use `get_scramjet_user_input` rather than reporting a status.

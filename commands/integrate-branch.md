@@ -101,6 +101,5 @@ For a delegated invocation, return this handoff to Pre-Merge and do **not** call
 For a direct invocation: After delivering your answer, call `report_scramjet_command_status`, summarize the work you performed in `summary`, and omit `next_steps`.
 
 - Report `status: "completed"` only after the integration or already-integrated result passes required checks and local, upstream, forge, and matching-PR convergence is established.
-- Report `status: "blocked"` for a determinate unresolved repository or user condition, including an explicit push decline.
-- Report `status: "incomplete"` for an indeterminate or failed execution.
-- If user input is needed, use `get_scramjet_user_input` instead of reporting terminal status.
+- For a determinate unresolved repository or user condition (an explicit push decline among them), or an indeterminate or failed execution, report `status: "completed"` with no `next_steps`, the summary saying what did not finish and why (`completed` means the command's part is over, not that it succeeded).
+- If user input is needed, use `get_scramjet_user_input` instead of reporting status.

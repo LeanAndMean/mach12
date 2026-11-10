@@ -126,6 +126,7 @@ Report the merge, local and remote branch cleanup, local default-branch update, 
 
 After delivering your answer, report command status by calling `report_scramjet_command_status`; summarize the work you performed in `summary`, omit `next_steps`, and choose the status from the complete outcome:
 
-- Report `status: "completed"` only when the merge and every other applicable required outcome succeeded or were explicitly non-applicable. When release was skipped, its outcomes are non-applicable; when release was requested, every authority-defined release outcome must succeed.
-- Report `status: "blocked"` for a determinate failed required outcome that needs user or repository action, while preserving any successful merge or cleanup facts.
-- Report `status: "incomplete"` for a pending, ambiguous, timed-out, or otherwise indeterminate release state, cancellation, or execution failure that prevents a trustworthy completed or blocked result.
+- The status is `completed` (the command's part is over, not that it succeeded); the summary says which outcome holds.
+- Report success only when the merge and every other applicable required outcome succeeded or were explicitly non-applicable. When release was skipped, its outcomes are non-applicable; when release was requested, every authority-defined release outcome must succeed.
+- For a determinate failed required outcome that needs user or repository action, say what failed and what it needs, while preserving any successful merge or cleanup facts.
+- For a pending, ambiguous, timed-out, or otherwise indeterminate release state, cancellation, or execution failure, say what remains unknown; never present it as success or as a determinate failure.

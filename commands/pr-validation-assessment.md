@@ -97,4 +97,4 @@ When none survive, emit exactly one entry:
 - `fresh_session`: `true`
 - `reason`: "Independent executable assessment found no retained defect."
 
-Recommend the emitted route. Report `blocked` or `incomplete` with no next step when assessment, proof publication, or state verification did not complete.
+Recommend the emitted route. When assessment, proof publication, or state verification did not complete, report `status: "completed"` with no `next_steps`, the summary saying what did not finish and why (`completed` means the command's part is over, not that it succeeded).
