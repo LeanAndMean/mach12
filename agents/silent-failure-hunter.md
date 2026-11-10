@@ -1,5 +1,5 @@
 ---
-name: mach12:silent-failure-hunter
+name: silent-failure-hunter
 description: Identifies silent failures, inadequate error handling, and inappropriate fallback behavior in code changes, ensuring every error is properly surfaced and actionable
 tools: read, grep, find, ls, bash
 ---

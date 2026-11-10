@@ -1,5 +1,5 @@
 ---
-name: mach12:independent-assessor
+name: independent-assessor
 description: Independently re-derives a verdict on each supplied finding — from a code review or a plan review — from the underlying evidence rather than the original author's conclusion, then classifies each using the labels the dispatching brief specifies
 tools: read, grep, find, ls, bash
 ---

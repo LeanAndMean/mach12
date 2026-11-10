@@ -1,5 +1,5 @@
 ---
-name: mach12:type-design-analyzer
+name: type-design-analyzer
 description: Analyzes type design for encapsulation quality, invariant expression, usefulness, and enforcement, providing quantitative ratings and actionable improvement suggestions
 tools: read, grep, find, ls, bash
 ---

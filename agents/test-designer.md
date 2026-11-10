@@ -1,5 +1,5 @@
 ---
-name: mach12:test-designer
+name: test-designer
 description: Designs test strategies from requirements and architecture, providing per-test cost/benefit assessments, coverage intent categorization, and test-first recommendations for bug fixes
 tools: read, grep, find, ls
 ---

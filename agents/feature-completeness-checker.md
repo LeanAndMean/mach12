@@ -1,5 +1,5 @@
 ---
-name: mach12:feature-completeness-checker
+name: feature-completeness-checker
 description: Verifies that a pull request fully implements the requirements from its linked issue and implementation plan, identifying missing or partially implemented features
 tools: read, grep, find, ls, bash
 ---

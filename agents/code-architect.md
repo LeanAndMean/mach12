@@ -1,5 +1,5 @@
 ---
-name: mach12:code-architect
+name: code-architect
 description: Designs feature architectures by analyzing existing codebase patterns and conventions, then providing comprehensive implementation blueprints with specific files to create/modify, component designs, data flows, and build sequences
 tools: read, grep, find, ls, bash
 ---

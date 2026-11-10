@@ -1,5 +1,5 @@
 ---
-name: mach12:code-simplifier
+name: code-simplifier
 description: Identifies simplification opportunities in recently modified code and recommends concrete clarity, consistency, and maintainability improvements while preserving functionality
 tools: read, grep, find, ls
 ---

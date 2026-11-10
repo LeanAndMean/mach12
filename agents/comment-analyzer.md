@@ -1,5 +1,5 @@
 ---
-name: mach12:comment-analyzer
+name: comment-analyzer
 description: Analyzes code comments for accuracy, completeness, and long-term maintainability, identifying comment rot, misleading documentation, and opportunities for improvement
 tools: read, grep, find, ls, bash
 ---

@@ -1,5 +1,5 @@
 ---
-name: mach12:test-analyzer
+name: test-analyzer
 description: Reviews code changes for test coverage quality and completeness, identifying critical gaps in behavioral coverage, edge cases, and error handling
 tools: read, grep, find, ls, bash
 ---

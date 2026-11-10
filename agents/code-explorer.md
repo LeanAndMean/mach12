@@ -1,5 +1,5 @@
 ---
-name: mach12:code-explorer
+name: code-explorer
 description: Deeply analyzes existing codebase behavior, data flow, algorithms, side effects, and issue-specific patterns to inform new development
 tools: read, grep, find, ls, bash
 ---
