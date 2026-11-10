@@ -1,0 +1,6 @@
+Mach 12
+Copyright 2026 Kevin Ryan
+
+Mach 12 was developed in Scramjet (https://github.com/LeanAndMean/scramjet),
+in its mach12/ and later packages/scramjet/mach12/ directories, under the
+Apache License 2.0. This repository was split from there with that history.

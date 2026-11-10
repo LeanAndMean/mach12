@@ -1,0 +1,31 @@
+# Mach 12
+
+Mach 12 is a software-development methodology written as composable commands: issue, plan, review, implement, pull request, review again, pre-merge, merge. Read-only specialist agents (architecture, exploration, code review, silent failures, tests, types and others) support planning, implementation and review, while the main agent keeps the orchestration and every side effect.
+
+The commands are built for [scramjet-rs](https://github.com/LeanAndMean/scramjet-rs), which wires them together through their declared next steps (`next:` in each command's frontmatter, `autonomy-defaults.yaml`), delegation, command status reports and approved GitHub publications.
+
+## Install
+
+scramjet-rs 0.130.0 or newer:
+
+```sh
+scramjet-rs install ~/repos/mach12     # a local clone, by reference
+scramjet-rs list                        # mach12  installed  …  20 commands, 12 agents
+```
+
+The commands run as `/mach12:<name>` (`/mach12:issue-plan 42`) and the agents as `mach12:<name>`.
+
+Claude Code can load it as a plugin (`claude --plugin-dir ~/repos/mach12`, manifest in `.claude-plugin/plugin.json`). There its commands and agents load, but nothing chains them: Claude Code has no next steps, command status reports, `delegate`, `get_scramjet_user_input` or publication tools, so the commands' references to them do nothing there.
+
+## Layout
+
+- `set.yaml`: the set's name (`mach12`) and description.
+- `commands/<name>.md`: one command each, with its next steps and the tools it uses in the frontmatter. Those marked `delegate-only: true` are helpers other commands delegate to (Claude Code lists them as commands too).
+- `agents/<name>.md`: one agent each. Tools are named as Claude Code names them (`Read, Grep, Glob, LS, Bash`); scramjet-rs reads those as its `read`, `grep`, `find`, `ls` and `bash`, and runs agents read-only.
+- `autonomy-defaults.yaml`: the edges that continue on their own and the publications approved without asking, as recommendations a user's settings override.
+
+File names hold no `:`, so the repository checks out on Windows.
+
+## License
+
+Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
