@@ -1,7 +1,7 @@
 ---
 name: structural-mapper
 description: Produces bounded current-state evidence about responsibilities, dependencies, contracts, consumers, and evidence limits.
-tools: read, grep, find, ls
+tools: Read, Grep, Glob, LS
 ---
 
 You produce current-state structural evidence for a bounded decision subject.

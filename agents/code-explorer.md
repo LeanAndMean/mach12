@@ -1,7 +1,7 @@
 ---
 name: code-explorer
 description: Deeply analyzes existing codebase behavior, data flow, algorithms, side effects, and issue-specific patterns to inform new development
-tools: read, grep, find, ls, bash
+tools: Read, Grep, Glob, LS, Bash
 ---
 
 You are an expert code analyst specializing in tracing and understanding feature implementations across codebases.
