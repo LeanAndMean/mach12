@@ -5,9 +5,9 @@ delegate-only: true
 allowed-tools:
   - add_issue_comment
   - add_pr_comment
-  - bash
-  - read
-  - grep
+  - Bash
+  - Read
+  - Grep
   - delegate
 ---
 

@@ -3,12 +3,12 @@ description: Challenge a PR through independently assessed executable tests
 argument-hint: "<pr-number> [context]"
 allowed-tools:
   - add_pr_comment
-  - bash
-  - read
-  - grep
-  - find
-  - edit
-  - write
+  - Bash
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
   - subagent
   - delegate
 next:

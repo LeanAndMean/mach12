@@ -2,10 +2,10 @@
 description: Locate and surface the project's contribution and release guidance
 delegate-only: true
 allowed-tools:
-  - bash
-  - read
-  - grep
-  - glob
+  - Bash
+  - Read
+  - Grep
+  - Glob
 ---
 
 # Find Contribution Guidelines

@@ -2,12 +2,12 @@
 description: Integrate a same-repository branch locally, review the combined result, and push when authorized
 argument-hint: "<incoming-branch> [--pr <pr-number>] [context]"
 allowed-tools:
-  - bash
-  - read
-  - grep
-  - find
-  - edit
-  - write
+  - Bash
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
   - get_scramjet_user_input
   - report_scramjet_command_status
 ---

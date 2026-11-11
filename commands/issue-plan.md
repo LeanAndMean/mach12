@@ -3,10 +3,10 @@ description: Read a GitHub issue, analyze the codebase, and create a staged impl
 argument-hint: "<issue-number> [context]"
 allowed-tools:
   - add_issue_comment
-  - bash
-  - read
-  - grep
-  - glob
+  - Bash
+  - Read
+  - Grep
+  - Glob
   - subagent
   - delegate
 next:

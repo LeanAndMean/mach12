@@ -3,7 +3,7 @@ description: Read a GitHub pull request's title, body, and all top-level PR conv
 argument-hint: "<pr-number> [--marker <html-marker>]"
 delegate-only: true
 allowed-tools:
-  - bash
+  - Bash
 ---
 
 # Read GitHub Pull Request

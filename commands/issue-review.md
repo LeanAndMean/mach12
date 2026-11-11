@@ -3,10 +3,10 @@ description: Read a GitHub issue and all comments, review the implementation pla
 argument-hint: "<issue-number> [context]"
 allowed-tools:
   - add_issue_comment
-  - bash
-  - read
-  - grep
-  - glob
+  - Bash
+  - Read
+  - Grep
+  - Glob
   - subagent
   - delegate
 next:

@@ -5,10 +5,10 @@ allowed-tools:
   - create_issue
   - add_issue_comment
   - add_pr_comment
-  - bash
-  - read
-  - grep
-  - glob
+  - Bash
+  - Read
+  - Grep
+  - Glob
   - subagent
   - delegate
   - get_scramjet_user_input

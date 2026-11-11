@@ -3,8 +3,8 @@ description: Detect sub-issues of a GitHub issue using the two-strategy approach
 argument-hint: "<issue-number> [--with-state]"
 delegate-only: true
 allowed-tools:
-  - bash
-  - grep
+  - Bash
+  - Grep
 ---
 
 # Detect Sub-Issues

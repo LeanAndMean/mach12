@@ -3,7 +3,7 @@ description: Assign the current user to one or more GitHub issues, handling exis
 argument-hint: "<issue-number> [<issue-number> ...]"
 delegate-only: true
 allowed-tools:
-  - bash
+  - Bash
 ---
 
 # Assign GitHub Issues

@@ -2,10 +2,10 @@
 description: Merge a PR, delete the feature branch, and optionally create a release
 argument-hint: "<pr-number> [context]"
 allowed-tools:
-  - bash
-  - read
-  - grep
-  - glob
+  - Bash
+  - Read
+  - Grep
+  - Glob
   - delegate
 ---
 

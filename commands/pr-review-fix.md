@@ -4,12 +4,12 @@ argument-hint: "<pr-number> [--review-comment <id>] [--assessment-comment <id>] 
 allowed-tools:
   - add_issue_comment
   - add_pr_comment
-  - bash
-  - read
-  - grep
-  - find
-  - edit
-  - write
+  - Bash
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
   - subagent
   - delegate
 next:

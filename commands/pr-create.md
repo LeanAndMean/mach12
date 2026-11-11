@@ -3,10 +3,10 @@ description: Create a pull request for the current branch with structured descri
 argument-hint: "[issue-number] [context]"
 allowed-tools:
   - create_pr
-  - bash
-  - read
-  - grep
-  - glob
+  - Bash
+  - Read
+  - Grep
+  - Glob
   - delegate
 next:
   mode: open

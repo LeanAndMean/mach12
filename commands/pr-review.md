@@ -3,10 +3,10 @@ description: Run a comprehensive PR review with independent reviewers and post t
 argument-hint: "<pr-number> [review-aspects] [context]"
 allowed-tools:
   - add_pr_comment
-  - bash
-  - read
-  - grep
-  - glob
+  - Bash
+  - Read
+  - Grep
+  - Glob
   - subagent
   - delegate
 next:

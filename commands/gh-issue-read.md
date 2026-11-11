@@ -3,7 +3,7 @@ description: Read a GitHub issue's title, body, and all comments; optionally loc
 argument-hint: "<issue-number> [--marker <html-marker>] [--repo <owner/repo>]"
 delegate-only: true
 allowed-tools:
-  - bash
+  - Bash
 ---
 
 # Read GitHub Issue

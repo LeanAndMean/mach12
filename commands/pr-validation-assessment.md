@@ -3,12 +3,12 @@ description: Independently assess executable PR candidates and commit accepted p
 argument-hint: "<pr-number> --review-comment <id> [context]"
 allowed-tools:
   - add_pr_comment
-  - bash
-  - read
-  - grep
-  - find
-  - edit
-  - write
+  - Bash
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
   - subagent
   - delegate
 next:

@@ -4,12 +4,12 @@ argument-hint: "<issue-number> <stage(s)> [context]"
 allowed-tools:
   - add_issue_comment
   - add_pr_comment
-  - bash
-  - read
-  - grep
-  - glob
-  - edit
-  - write
+  - Bash
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
   - subagent
   - delegate
 next:

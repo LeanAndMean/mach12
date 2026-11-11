@@ -4,10 +4,10 @@ argument-hint: "[context]"
 allowed-tools:
   - create_issue
   - add_issue_comment
-  - bash
-  - read
-  - grep
-  - glob
+  - Bash
+  - Read
+  - Grep
+  - Glob
   - subagent
   - delegate
   - get_scramjet_user_input
