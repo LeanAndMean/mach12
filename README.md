@@ -13,6 +13,8 @@ scramjet install ~/repos/mach12     # a local clone, by reference
 scramjet list                        # mach12  installed  …  20 commands, 12 agents
 ```
 
+Or from GitHub: `scramjet install git:github.com/LeanAndMean/mach12`, which follows `main`; `…/mach12@v0.1.0` pins a release ([CHANGELOG.md](CHANGELOG.md)) until you install another.
+
 The commands run as `/mach12:<name>` (`/mach12:issue-plan 42`) and the agents as `mach12:<name>`.
 
 Claude Code can load it as a plugin (`claude --plugin-dir ~/repos/mach12`, manifest in `.claude-plugin/plugin.json`). There its commands and agents load, but nothing chains them: Claude Code has no next steps, command status reports, `delegate`, `get_scramjet_user_input` or publication tools, so the commands' references to them do nothing there.
