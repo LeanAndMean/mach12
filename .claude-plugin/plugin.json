@@ -1,6 +1,6 @@
 {
   "name": "mach12",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Mach 12: a software-development methodology (issue, plan, review, implement, pull request, ship) as composable commands, with read-only specialist agents for planning, implementation and review.",
   "author": {
     "name": "Kevin Ryan"
