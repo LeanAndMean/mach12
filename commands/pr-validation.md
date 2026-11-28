@@ -10,7 +10,7 @@ allowed-tools:
   - Edit
   - Write
   - subagent
-  - delegate
+  - get_command
 next:
   mode: forced
   target: mach12:pr-validation-assessment
@@ -74,7 +74,7 @@ State the candidate count, reviewed head, dirty-worktree consequence, and public
 
 Retain the verified review URL and numeric ID plus the current uncommitted-test state for the forced assessment handoff.
 
-After delivering your answer, call `report_scramjet_command_status`: summarize the work you performed in `summary`, then set `status: "completed"`. This command has a forced next step; include exactly one entry:
+After delivering your answer, hand off: summarize the work you performed in `summary`, then set `status: "completed"`. This command has a forced next step; include exactly one entry:
 
 - `message`: `/mach12:pr-validation-assessment <pr-number> --review-comment <numeric-comment-id>`
 - `fresh_session`: `false`

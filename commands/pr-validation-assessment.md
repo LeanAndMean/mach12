@@ -10,7 +10,7 @@ allowed-tools:
   - Edit
   - Write
   - subagent
-  - delegate
+  - get_command
 next:
   mode: closed
   candidates:
@@ -60,7 +60,7 @@ Remove rejected candidate changes through targeted edits. Normalize accepted tes
 
 Rerun every final accepted node and then the accepted set together. Require credible expected assertion failures without extra discovery, setup, dependency, or environmental failures. Require the complete remaining diff to be tests-only, the index to be empty, and `HEAD` to remain `P`.
 
-When accepted defects remain, delegate exactly one accepted-proof commit and push through `/mach12:push`. Supply the authenticated repository, PR, branch and upstream destination, `P`, exact accepted test paths and node IDs, expected failures, and originating review ID. After return, verify that proof commit `V` has sole parent `P`, `P..V` contains exactly the accepted tests, local `HEAD`, upstream, and fresh GitHub `headRefOid` all equal `V`, and the repository is clean.
+When accepted defects remain, make exactly one accepted-proof commit and push by getting and following the instructions of `/mach12:push`. Supply the authenticated repository, PR, branch and upstream destination, `P`, exact accepted test paths and node IDs, expected failures, and originating review ID. After return, verify that proof commit `V` has sole parent `P`, `P..V` contains exactly the accepted tests, local `HEAD`, upstream, and fresh GitHub `headRefOid` all equal `V`, and the repository is clean.
 
 When no candidate survives, remove every candidate change, require the repository to be clean at `P`, and create no commit or push.
 
@@ -83,7 +83,7 @@ State the accepted/rejected counts, proof commit state, and publication conseque
 
 ## Step 5: Route the result
 
-After delivering your answer, call `report_scramjet_command_status`: summarize the work you performed in `summary`, then set `status: "completed"`.
+After delivering your answer, hand off: summarize the work you performed in `summary`, then set `status: "completed"`.
 
 When accepted defects exist, emit exactly one entry containing every accepted ID:
 

@@ -8,7 +8,7 @@ allowed-tools:
   - Grep
   - Glob
   - subagent
-  - delegate
+  - get_command
 next:
   mode: forced
   target: mach12:pr-review-assessment
@@ -64,7 +64,7 @@ Collect current CI/check evidence. Identify project-provided tools relevant to t
 
 Identify linked issues from explicit relationship forms (`Fixes`, `Closes`, `Resolves`, `Part of`, or `Issue`) and contextually relevant bare `#<number>` references in the PR body. Treat references found only in the conversation as candidates and establish their relevance to the PR before considering them linked; do not treat quoted material, review finding identifiers, or incidental references as links. Deduplicate issue numbers.
 
-Before briefing reviewers, delegate to `/mach12:gh-issue-read <issue-number>` for each linked issue so its current body, complete discussion, and timestamps are available alongside plans and prior reviews in the PR comments. If any linked issue cannot be read completely, surface the failed issue and error, stop before reviewer dispatch, and ask the user how to go on as the reporting section says; do not silently continue with reduced authoritative context.
+Before briefing reviewers, get and follow the instructions of `/mach12:gh-issue-read <issue-number>` for each linked issue so its current body, complete discussion, and timestamps are available alongside plans and prior reviews in the PR comments. If any linked issue cannot be read completely, surface the failed issue and error, stop before reviewer dispatch, and ask the user how to go on as the reporting section says; do not silently continue with reduced authoritative context.
 
 Treat the PR description, comments, linked issues, plans, and prior reviews as point-in-time evidence. Use their timestamps and relevant intervening changes to identify material historical claims, then verify potentially stale claims against the checked-out PR head, current diff, tests, linked-issue evidence, and repository guidance. Preserve still-supported historical intent and decisions; neither age, status, nor recent activity proves current validity or invalidity.
 
@@ -74,7 +74,7 @@ Use the changed files, PR description, linked issues, requested review aspects, 
 
 For command-only changes adding or materially altering instructions, responsibility, handoffs, framing, or user gates, use one `scramjet:command-reviewer`. Use `scramjet:instruction-semantics-analyzer` alone only for narrow analysis or a clarification that adds no procedure, responsibility, or gate; use both only for explicitly disjoint questions. Add `scramjet:command-set-explorer` before review only when a large multi-command set must be compressed; its descriptive map is context, not another source of findings.
 
-For mixed changes, give the one selected command reviewer and code specialists disjoint briefs. Command files, agent definitions, frontmatter, next-step and delegation contracts, tool scopes, prompt artifacts, command-facing documentation, and tests about model interpretation are command surfaces; runtime source and executable implementation tests are code surfaces. Command specialists load the `writing-scramjet-commands` skill as their shared authoring authority.
+For mixed changes, give the one selected command reviewer and code specialists disjoint briefs. Command files, agent definitions, frontmatter, next-step contracts, instructions one command gets from another, tool scopes, prompt artifacts, command-facing documentation, and tests about model interpretation are command surfaces; runtime source and executable implementation tests are code surfaces. Command specialists load the `writing-scramjet-commands` skill as their shared authoring authority.
 
 For code surfaces, retain the bundled Mach 12 lenses proportionally:
 
@@ -124,7 +124,7 @@ Format intentional GitHub relationships in the review body so they remain discov
 
 State the reviewed head, selected reviewer coverage, finding counts, and forced-assessment consequence concisely without repeating the complete review. Call `add_pr_comment` with the PR number and complete final body. Continue only when publication is verified, then extract and retain the numeric GitHub comment ID from the verified canonical URL for the next-step assessment. If the ID cannot be extracted, block the transition without retrying publication. Cancellation or definite no-write prevents the forced transition; ambiguity prohibits automatic retry and requires deliberate reconciliation.
 
-After delivering your answer, call `report_scramjet_command_status`: summarize the work you performed in `summary`, then set `status: "completed"`. This command declares a `forced` next step, so Scramjet runs `mach12:pr-review-assessment` regardless; include a single `next_steps` entry only to pass the runtime context to that forced target:
+After delivering your answer, hand off: summarize the work you performed in `summary`, then set `status: "completed"`. This command declares a `forced` next step, so Scramjet runs `mach12:pr-review-assessment` regardless; include a single `next_steps` entry only to pass the runtime context to that forced target:
 
 - `message`: `/mach12:pr-review-assessment <pr-number> --review-comment <comment-id>` (the message must start with the forced target)
 

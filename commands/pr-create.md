@@ -7,7 +7,7 @@ allowed-tools:
   - Read
   - Grep
   - Glob
-  - delegate
+  - get_command
 next:
   mode: open
   candidates:
@@ -46,7 +46,7 @@ Resolve issue-linkage ambiguity before constructing a draft:
 - If no issue was supplied and exactly one issue is unambiguously encoded by a branch pattern such as `feature/issue-55-*`, `fix/issue-55-*`, or `55-some-description`, use that issue.
 - If no issue was supplied and the branch yields no candidate, proceed unlinked.
 
-When one issue is selected, delegate to `/mach12:gh-issue-read <issue-number>`. If the read fails, report the error and stop. Issue comments may inform the summary and test plan but must not be copied verbatim. Never expand a parent issue, sub-issues, or other relationships into additional closers.
+When one issue is selected, get and follow the instructions of `/mach12:gh-issue-read <issue-number>`. If the read fails, report the error and stop. Issue comments may inform the summary and test plan but must not be copied verbatim. Never expand a parent issue, sub-issues, or other relationships into additional closers.
 
 ## Step 2: Gather branch context
 
@@ -111,7 +111,7 @@ Handle the result precisely:
 
 After successful creation, report the PR number, URL, and whether the published body links one issue or is unlinked.
 
-After delivering your answer, call `report_scramjet_command_status`: summarize the work you performed in `summary`. For a successfully created PR, report `status: "completed"` with these selector-visible next steps in order:
+After delivering your answer, hand off: summarize the work you performed in `summary`. For a successfully created PR, report `status: "completed"` with these selector-visible next steps in order:
 
 1. `message`: `/mach12:pr-review <pr-number>`, `fresh_session`: `true`; `reason`: the PR was created with its complete verified body and is ready for automated static review.
 2. `message`: `/mach12:pr-validation <pr-number>`, `fresh_session`: `true`; `reason`: use the slower, opt-in executable-behavior path when the PR's behavioral risk warrants test-driven regression hunting.

@@ -11,7 +11,7 @@ allowed-tools:
   - Edit
   - Write
   - subagent
-  - delegate
+  - get_command
 next:
   mode: open
   candidates:
@@ -105,7 +105,7 @@ After the branch is confirmed (whether by checkout, silent match, or user confir
 
 ### Detect sub-issues
 
-After the branch is confirmed and the working tree is clean, detect any sub-issues so they can be assigned alongside the parent. Delegate to:
+After the branch is confirmed and the working tree is clean, detect any sub-issues so they can be assigned alongside the parent. Get and follow the instructions of:
 
 ```
 /mach12:gh-sub-issues <issue-number>
@@ -115,7 +115,7 @@ The subroutine returns the list of sub-issue numbers (possibly empty) and which 
 
 ### Assign the issue and sub-issues
 
-Delegate to:
+Get and follow the instructions of:
 
 ```
 /mach12:gh-assign <issue-number> [<sub-issue-number> ...]
@@ -125,7 +125,7 @@ Pass the parent issue number followed by every sub-issue number from the previou
 
 ## Step 3: Gather Context
 
-Read the issue and locate the implementation plan. Delegate to:
+Read the issue and locate the implementation plan. Get and follow the instructions of:
 
 ```
 /mach12:gh-issue-read <issue-number> --marker mach12-plan
@@ -172,7 +172,7 @@ Each stage should be implemented in a **fresh session** to maximize available co
 
 ## Step 5: Commit and document
 
-After implementation is complete, commit, push, and post a progress comment on the issue (or PR, if one already exists for this branch) by delegating to:
+After implementation is complete, commit, push, and post a progress comment on the issue (or PR, if one already exists for this branch) by getting and following the instructions of:
 
 ```
 /mach12:push
@@ -180,7 +180,7 @@ After implementation is complete, commit, push, and post a progress comment on t
 
 Pass the stage identifier and a brief summary of what shipped as the arguments so the commit message and progress comment can speak specifically to the work.
 
-After delivering your answer, call `report_scramjet_command_status`: summarize the work you performed in `summary`, then set `status: "completed"` and choose selector-visible `next_steps` entries using this order:
+After delivering your answer, hand off: summarize the work you performed in `summary`, then set `status: "completed"` and choose selector-visible `next_steps` entries using this order:
 
 1. **Continue staged implementation first.** If this session landed Stage N and the plan lists Stage N+1, include an entry with `message`: `/mach12:issue-implement <issue-number> <next-stage>`, `fresh_session`: `true`, and `reason`: a brief explanation that the next planned stage remains.
    - Example: `message`: `/mach12:issue-implement 55 2`, `reason`: `Stage 2 is the next planned implementation stage.`

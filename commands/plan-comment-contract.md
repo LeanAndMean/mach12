@@ -131,5 +131,5 @@ forge publication tool. When effective policy requires approval, the approval ca
 of policy, guarded publication and exact verification apply.
 
 Do not pass candidate Markdown through this command's arguments: argument substitution tokenizes and rejoins content and
-cannot preserve exact formatting. Invoke this contract at most once per turn because delegated frames are latched and a
-repeated same-command delegation is rejected as a cycle.
+cannot preserve exact formatting. Get this contract at most once per turn: a second request for the same command with the same arguments in a turn is
+refused.

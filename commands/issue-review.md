@@ -8,7 +8,7 @@ allowed-tools:
   - Grep
   - Glob
   - subagent
-  - delegate
+  - get_command
 next:
   mode: open
   candidates:
@@ -43,7 +43,7 @@ Extract the issue number from the input. If the input is ambiguous, ask the user
 
 ## Step 2: Read the issue and locate the plan
 
-Delegate to:
+Get and follow the instructions of:
 
 ```
 /mach12:gh-issue-read <issue-number> --marker mach12-plan
@@ -60,7 +60,7 @@ If the marker comment was not found, fall back to identifying the most recent su
 
 ## Step 3: Read contribution guidelines
 
-Delegate to:
+Get and follow the instructions of:
 
 ```
 /mach12:find-contribution-guidelines
@@ -76,7 +76,7 @@ Before dependent review, establish whether available structural evidence is curr
 
 Classify the plan as command-only, code-only, or mixed before dispatching the remaining review evidence:
 
-- **Command-only** plans change executable natural-language surfaces: command or agent Markdown, frontmatter, next-step or delegation contracts, tool scopes, prompt artifacts, command-facing documentation, or tests whose subject is model interpretation. Plans adding or materially altering instructions, responsibility, handoffs, framing, or user gates require one `scramjet:command-reviewer`. Use `scramjet:instruction-semantics-analyzer` alone only for narrow analysis or a clarification that adds no procedure, responsibility, or gate; use both only for explicitly disjoint questions. Add `scramjet:command-set-explorer` first only when a large multi-command set must be compressed before review.
+- **Command-only** plans change executable natural-language surfaces: command or agent Markdown, frontmatter, next-step contracts, instructions one command gets from another, tool scopes, prompt artifacts, command-facing documentation, or tests whose subject is model interpretation. Plans adding or materially altering instructions, responsibility, handoffs, framing, or user gates require one `scramjet:command-reviewer`. Use `scramjet:instruction-semantics-analyzer` alone only for narrow analysis or a clarification that adds no procedure, responsibility, or gate; use both only for explicitly disjoint questions. Add `scramjet:command-set-explorer` first only when a large multi-command set must be compressed before review.
 - **Code-only** plans use focused code exploration for execution flow, affected files, behavioral gaps, risks and pitfalls, alternative approaches, and test infrastructure not established by structural evidence.
 - **Mixed** plans use the minimum command reviewer and relevant code lenses with disjoint briefs and file/claim partitions; command specialists replace analogous code lenses rather than being added beside the full code suite.
 
@@ -209,7 +209,7 @@ If the user picks "Create revised plan", enter the revision loop:
 
    Instruct the architect to propose revision advice for its controlling domain that addresses the applicable Critical and Important findings while preserving the strengths identified in Step 7. Suggestions are optional improvements to incorporate where they fit naturally. Treat the proposal as architect evidence, not yet as the post-ready artifact. Before integration, the parent independently evaluates it against authoritative requirements, current evidence, correctness, structural fit, and minimum sufficiency. Present material strengths, weaknesses, trade-offs, and why a viable approach could be chosen, distinguishing advice from the parent's conclusion and explaining concrete reasons for retaining, rejecting, or investigating it. If none is adequate, say so plainly; do not turn inadequate or materially unresolved advice into a publication-ready replacement. Surface any evidence-backed, materially promising but underexplored alternative with its trade-offs, uncertainty, and focused next design question, without requiring exhaustive exploration. Ordinary parent investigation or synthesis may resolve the question; further architect advice requires a later user-selected revision turn, not an implicit same-iteration loop. If no supported replacement is established, explain the shortcomings and recommend focused further design work through **Revise again** or **Discuss findings**, preserving the verified current plan without publication or implementation routing. This evaluation neither adds command-review findings nor overrides assessor classifications. Additional rounds are not ceremony for trivial or already-settled revisions. Once supported, the parent integrates the advice with preserved other-domain evidence and prior decisions into the complete replacement through the plan-comment contract in the next step.
 
-2. **Load and apply the plan-comment contract.** After the architect returns and immediately before producing the final revised artifact, delegate once in this turn to:
+2. **Load and apply the plan-comment contract.** After the architect returns and immediately before producing the final revised artifact, get and follow, once in this turn, the instructions of:
 
    ```
    /mach12:plan-comment-contract revision
@@ -262,7 +262,7 @@ If the user picks "Cancel":
 
    State the audit consequence concisely, then call `add_issue_comment` with the issue number and exact decision body. When effective policy requires approval, the approval card presents the exact payload. Regardless of policy, guarded publication and exact verification apply. Retain its URL only when verified; report cancellation or definite no-write failure as no audit comment; and treat ambiguity as acceptance unknown, without automatic retry and pending deliberate reconciliation. The user cancelled, so no result from this branch permits workflow routing.
 
-After delivering your answer, call `report_scramjet_command_status` and summarize the work you performed in `summary`. Set `status: "completed"` and include **both** declared candidates in `next_steps` only after the selected path's routing gate passes:
+After delivering your answer, hand off and summarize the work you performed in `summary`. Set `status: "completed"` and include **both** declared candidates in `next_steps` only after the selected path's routing gate passes:
 
 - Always include an entry with `message`: `/mach12:issue-review <issue-number>`, `fresh_session`: `true`, and `reason`: a brief explanation of when another review pass would be warranted.
 - Always include an entry with `message`: `/mach12:issue-implement <issue-number> 1`, `fresh_session`: `true`, and `reason`: a brief explanation that the plan is ready to implement.

@@ -11,7 +11,7 @@ allowed-tools:
   - Edit
   - Write
   - get_scramjet_user_input
-  - delegate
+  - get_command
 next:
   mode: open
   candidates:
@@ -99,21 +99,21 @@ If the count is **greater than 0**, tell the user that the branch is N commits b
 - **Merge**: authorize integration and publication through the dedicated integration command.
 - **Cancel**: stop without running the checklist or changing the branch.
 
-A behind branch is blocked until updated; do not offer a skip or bypass path. If the user picks **Cancel**, stop the session. If the user picks **Merge**, delegate to:
+A behind branch is blocked until updated; do not offer a skip or bypass path. If the user picks **Cancel**, stop the session. If the user picks **Merge**, get and follow the instructions of:
 
 ```
 /mach12:integrate-branch <default-branch> --pr <pr-number>
 ```
 
-Pass the unqualified default branch name established above and the current PR number exactly. The prior informed **Merge** choice authorizes the delegated integration and push, so do not add a second publication prompt.
+Pass the unqualified default branch name established above and the current PR number exactly. The prior informed **Merge** choice authorizes that integration and push, so do not add a second publication prompt.
 
-Consume the complete delegated handoff, including its outcome, repository and branch identities, commits, both delta intents, conflict resolutions and semantic corrections, project-native checks, push destination, convergence evidence, preserved unrelated state, and unresolved follow-up. Continue to Step 5 only when the outcome is `integrated` or `already integrated`, every required check succeeded, and local, upstream, forge, and matching-PR convergence is established. For `aborted`, `blocked`, or `indeterminate` outcomes, or an incomplete success handoff, surface the result and stop without attempting to integrate, finalize, or push it again.
+Consume the complete integration report, including its outcome, repository and branch identities, commits, both delta intents, conflict resolutions and semantic corrections, project-native checks, push destination, convergence evidence, preserved unrelated state, and unresolved follow-up. Continue to Step 5 only when the outcome is `integrated` or `already integrated`, every required check succeeded, and local, upstream, forge, and matching-PR convergence is established. For `aborted`, `blocked`, or `indeterminate` outcomes, or an incomplete success report, surface the result and stop without attempting to integrate, finalize, or push it again.
 
-The delegated command exclusively owns integration, conflict resolution, semantic corrections, merge finalization, integration push, and convergence verification. Pre-Merge retains the later checklist-change commit and push in Step 8 and the existing `mach12:push` delegation for CI-fix batches in Step 9.
+Those instructions exclusively own integration, conflict resolution, semantic corrections, merge finalization, integration push, and convergence verification. Pre-Merge retains the later checklist-change commit and push in Step 8 and the `mach12:push` instructions for CI-fix batches in Step 9.
 
 ## Step 5: Read contribution guidelines
 
-Delegate to:
+Get and follow the instructions of:
 
 ```
 /mach12:find-contribution-guidelines
@@ -264,13 +264,13 @@ Fix diagnosed PR-caused failures locally. For common categories:
 
 After applying fixes, verify locally by running the relevant check command before pushing.
 
-Delegate to push the fixes:
+Push the fixes by getting and following the instructions of:
 
 ```
 /mach12:push CI fix: <brief description of what was fixed> for PR #<pr-number>
 ```
 
-Proceed only when the delegation confirms that the commit was pushed successfully. Otherwise report the result and stop before CI verification.
+Proceed only when `push` confirms that the commit was pushed successfully. Otherwise report the result and stop before CI verification.
 
 ### 9d. Verify
 
@@ -293,7 +293,7 @@ Present a summary of what was done:
 
 Report any items that need follow-up (test failures, manual conflict resolution, etc.) so the user can decide how to proceed.
 
-After delivering your answer, call `report_scramjet_command_status` and summarize the work you performed in `summary`:
+After delivering your answer, hand off and summarize the work you performed in `summary`:
 
 - Report `status: "completed"` only when every required checklist action succeeded and the final authoritative readiness reread is determinate and ready. Include exactly three entries in `next_steps`, in this order:
   - `message`: `/mach12:pr-merge <pr-number>`, `fresh_session`: `true`, with a non-empty reason explaining that the PR is merge-ready.

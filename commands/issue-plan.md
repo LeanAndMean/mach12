@@ -8,7 +8,7 @@ allowed-tools:
   - Grep
   - Glob
   - subagent
-  - delegate
+  - get_command
 next:
   mode: open
   candidates:
@@ -54,7 +54,7 @@ Extract the issue number from the input. If the input is ambiguous, ask the user
 
 ## Step 2: Read the issue
 
-Delegate to:
+Get and follow the instructions of:
 
 ```
 /mach12:gh-issue-read <issue-number>
@@ -68,7 +68,7 @@ The subroutine returns the issue title, body, parent `createdAt` and `updatedAt`
 
 ## Step 3: Read contribution guidelines
 
-Before exploring the code, delegate to:
+Before exploring the code, get and follow the instructions of:
 
 ```
 /mach12:find-contribution-guidelines
@@ -84,7 +84,7 @@ Classify structural due diligence before dispatching other advisory subagents. S
 
 Then classify the affected work:
 
-- **Command-only** work changes executable natural-language surfaces: command or agent Markdown, frontmatter, next-step or delegation contracts, tool scopes, prompt artifacts, command-facing documentation, or tests whose subject is model interpretation. Use `scramjet:command-set-explorer` only when command journeys, context boundaries, artifacts, side-effect owners, or complete journeys need compression beyond the packet.
+- **Command-only** work changes executable natural-language surfaces: command or agent Markdown, frontmatter, next-step contracts, instructions one command gets from another, tool scopes, prompt artifacts, command-facing documentation, or tests whose subject is model interpretation. Use `scramjet:command-set-explorer` only when command journeys, context boundaries, artifacts, side-effect owners, or complete journeys need compression beyond the packet.
 - **Code-only** work changes runtime source or executable implementation tests. Use `mach12:code-explorer` only for focused behavior, data flow, algorithms, side effects, analogous features, or issue-specific constraints and edge cases not established by the packet.
 - **Mixed** work uses both families with disjoint briefs and file/claim partitions. Do not ask either family to review the other's surface. Consolidate runtime exploration while preserving each selected perspective's evidence and output.
 
@@ -251,13 +251,13 @@ Place applicable project-native checks in the implementation stages where their 
 
 ## Step 9: Load the plan-comment contract and draft the plan
 
-Immediately before drafting the durable artifact, delegate once in this turn to:
+Immediately before drafting the durable artifact, get and follow, once in this turn, the instructions of:
 
 ```
 /mach12:plan-comment-contract initial
 ```
 
-This loads the canonical artifact policy into the current model context; it does not run an independent formatter. Do not pass candidate Markdown through the delegation arguments.
+This loads the canonical artifact policy into the current model context; it does not run an independent formatter. Do not pass candidate Markdown through its arguments.
 
 Apply the contract to the selected architecture, codebase and architect evidence, test strategy, project planning requirements, and user decisions from the preceding steps. Draft the exact, complete post-ready body beginning with `<!-- mach12-plan -->`, then run the contract's final self-check. Resolve defects supported by the available evidence before publication; if evidence is genuinely missing or contradictory, gather it or ask the user rather than finalizing an incomplete marker-bearing body.
 
@@ -273,7 +273,7 @@ After the plan passes the contract self-check, do not display the complete body 
    - Example: `feature/issue-55-fix-analytics-url`.
    - Push the branch to remote with `-u` flag.
 
-3. **Detect sub-issues** for the assignment step below. Delegate to:
+3. **Detect sub-issues** for the assignment step below. Get and follow the instructions of:
 
    ```
    /mach12:gh-sub-issues <issue-number>
@@ -281,7 +281,7 @@ After the plan passes the contract self-check, do not display the complete body 
 
    The subroutine returns the list of sub-issue numbers (possibly empty) and which strategy produced them.
 
-4. **Assign the issue and any sub-issues** to the current user. Delegate to:
+4. **Assign the issue and any sub-issues** to the current user. Get and follow the instructions of:
 
    ```
    /mach12:gh-assign <issue-number> [<sub-issue-number> ...]
@@ -293,7 +293,7 @@ Apply the plan-comment contract’s reference policy: intentional same-repositor
 
 Confirm all actions to the user (plan posted, branch created, issue assigned, and sub-issues assigned if applicable).
 
-After delivering your answer, call `report_scramjet_command_status`: summarize the work you performed in `summary`, then set `status: "completed"` and include **both** declared candidates in `next_steps` so the user can see all options:
+After delivering your answer, hand off: summarize the work you performed in `summary`, then set `status: "completed"` and include **both** declared candidates in `next_steps` so the user can see all options:
 
 - Always include an entry with `message`: `/mach12:issue-review <issue-number>`, a chosen `fresh_session` value, and `reason`: a brief explanation of the review gate.
 - Always include an entry with `message`: `/mach12:issue-implement <issue-number> <first-stage>`, `fresh_session`: `true`, and `reason`: a brief explanation that the plan is ready to implement.

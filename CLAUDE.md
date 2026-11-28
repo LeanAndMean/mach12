@@ -12,7 +12,7 @@ SemVer, from v0.1.0, so users can pin a release (`scramjet install git:github.co
 
 ## Claude Code
 
-The set stays loadable by `claude --plugin-dir .`: `plugin.json`'s `name` stays `set.yaml`'s, and tools are named as Claude Code names them (`Read`, `Bash`). What has no counterpart there (next steps, `delegate`, status reports, the publication tools) is said in the README.
+The set stays loadable by `claude --plugin-dir .`: `plugin.json`'s `name` stays `set.yaml`'s, and tools are named as Claude Code names them (`Read`, `Bash`). What has no counterpart there (next steps, hand-offs, getting another command's instructions, the publication tools) is said in the README.
 
 ## License
 

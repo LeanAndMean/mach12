@@ -10,7 +10,7 @@ allowed-tools:
   - Grep
   - Glob
   - subagent
-  - delegate
+  - get_command
   - get_scramjet_user_input
 next:
   mode: closed
@@ -59,9 +59,9 @@ Extract the PR number and the `--review-comment` ID if present. If the input is 
 gh api repos/:owner/:repo/issues/comments/<review-comment-id>
 ```
 
-Extract the `body`, numeric ID, author login, and URL from the JSON response. Then delegate to `/mach12:gh-pr-read <pr-number>` (no marker) to fetch the complete verified PR context. Require the explicit ID to match exactly one comment in that target PR's stream, require the comment to contain `<!-- mach12-review -->` or the recognized legacy review structure, and require its author to match the authenticated `gh api user --jq .login` identity. Stop before assessment when any check fails.
+Extract the `body`, numeric ID, author login, and URL from the JSON response. Then get and follow the instructions of `/mach12:gh-pr-read <pr-number>` (no marker) to fetch the complete verified PR context. Require the explicit ID to match exactly one comment in that target PR's stream, require the comment to contain `<!-- mach12-review -->` or the recognized legacy review structure, and require its author to match the authenticated `gh api user --jq .login` identity. Stop before assessment when any check fails.
 
-**If `--review-comment` was NOT provided:** Delegate to:
+**If `--review-comment` was NOT provided:** Get and follow the instructions of:
 
 ```
 /mach12:gh-pr-read <pr-number> --marker mach12-review
@@ -73,7 +73,7 @@ Save the review comment content and its numeric comment ID for later steps.
 
 Identify task-relevant linked issues from explicit relationship forms (`Fixes`, `Closes`, `Resolves`, `Part of`, or `Issue`) and contextually relevant bare `#<number>` references in the verified PR body. Treat references found only in the conversation as candidates and establish their relevance to the PR before considering them linked; do not treat quoted material, review finding identifiers, or incidental references as links. Deduplicate issue numbers.
 
-For each linked issue, delegate to `/mach12:gh-issue-read <issue-number>` so its current body, complete discussion, plans, decisions, and timestamps are available for assessment briefs. If any task-relevant linked issue cannot be read completely, surface the failed issue and error, stop before assessment or assessor dispatch, and report the assessment unfinished (no next steps); do not silently continue with reduced authoritative context.
+For each linked issue, get and follow the instructions of `/mach12:gh-issue-read <issue-number>` so its current body, complete discussion, plans, decisions, and timestamps are available for assessment briefs. If any task-relevant linked issue cannot be read completely, surface the failed issue and error, stop before assessment or assessor dispatch, and report the assessment unfinished (no next steps); do not silently continue with reduced authoritative context.
 
 ## Step 3: Run the independent assessment
 
@@ -141,7 +141,7 @@ If any findings were classified as **deferred**, present each deferred finding o
 
 Treat all findings under **Create issues for all**, or all findings selected as **Create issue** under **Decide per finding**, as one issue-creation batch. Current-PR and skipped dispositions do not participate. Option 3 reuses this same batch decision rather than restarting label handling for each finding.
 
-Run duplicate detection for every participating item and collect the intended disposition without mutating issues. For every plausible match, delegate to `/mach12:gh-issue-read <candidate-number>` and inspect its current body and complete discussion. Only a successfully read candidate may be classified or referenced as a clear duplicate; unread candidates remain ambiguous and cannot receive comments. A clear open duplicate queues the relationship-comment path. Never inspect, create, or apply the label to a clear duplicate. An ambiguous match remains eligible for creation and labelling with its existing overlap note. If every item is a clear duplicate, skip label resolution and queue the collected relationship comments.
+Run duplicate detection for every participating item and collect the intended disposition without mutating issues. For every plausible match, get and follow the instructions of `/mach12:gh-issue-read <candidate-number>` and inspect its current body and complete discussion. Only a successfully read candidate may be classified or referenced as a clear duplicate; unread candidates remain ambiguous and cannot receive comments. A clear open duplicate queues the relationship-comment path. Never inspect, create, or apply the label to a clear duplicate. An ambiguous match remains eligible for creation and labelling with its existing overlap note. If every item is a clear duplicate, skip label resolution and queue the collected relationship comments.
 
 Resolve the intended `PR review deferral` handling once for the batch, but defer label creation and application until Step 7. Determine availability immediately before finalizing the first queued issue:
 
@@ -263,7 +263,7 @@ Define **required fix findings** as Genuine issues plus Deferred items the user 
 
 If no required fix finding remains, the natural next step is `/mach12:pr-pre-merge <pr-number>`; unselected Deferred findings remain deferred.
 
-After delivering your answer, call `report_scramjet_command_status` and summarize the work you performed in `summary`. Set `status: "completed"` and populate `next_steps` only when the routing eligibility gate above passes:
+After delivering your answer, hand off and summarize the work you performed in `summary`. Set `status: "completed"` and populate `next_steps` only when the routing eligibility gate above passes:
 
 **When required fix findings exist AND nitpicks/optional items were also found:**
 

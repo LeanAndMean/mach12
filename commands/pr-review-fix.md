@@ -11,7 +11,7 @@ allowed-tools:
   - Edit
   - Write
   - subagent
-  - delegate
+  - get_command
 next:
   mode: open
   candidates:
@@ -63,9 +63,9 @@ For ordinary static reviews, preserve the documented bare-number fallback. For e
 gh api repos/:owner/:repo/issues/comments/<review-comment-id>
 ```
 
-Extract the `body` field from the JSON response. This is the review comment content. Then delegate to `/mach12:gh-pr-read <pr-number>` (no marker) for the PR title, body, and comments. For an ordinary static review, require the explicit comment ID to match exactly one recognized review in that complete verified target-PR comment stream before selecting findings or publishing the ID as provenance; otherwise stop. Validation-origin artifacts instead use the stronger authentication contract below.
+Extract the `body` field from the JSON response. This is the review comment content. Then get and follow the instructions of `/mach12:gh-pr-read <pr-number>` (no marker) for the PR title, body, and comments. For an ordinary static review, require the explicit comment ID to match exactly one recognized review in that complete verified target-PR comment stream before selecting findings or publishing the ID as provenance; otherwise stop. Validation-origin artifacts instead use the stronger authentication contract below.
 
-**If `--review-comment` was NOT provided (fallback):** Delegate to:
+**If `--review-comment` was NOT provided (fallback):** Get and follow the instructions of:
 
 ```
 /mach12:gh-pr-read <pr-number> --marker mach12-review
@@ -83,7 +83,7 @@ Save the review comment content for use in Step 4. Also retain the complete veri
 
 Identify task-relevant linked issues from explicit relationship forms (`Fixes`, `Closes`, `Resolves`, `Part of`, or `Issue`) and contextually relevant bare `#<number>` references in the verified PR body. Treat references found only in the conversation as candidates and establish their relevance to the PR before considering them linked; do not treat quoted material, review finding identifiers, or incidental references as links. Deduplicate issue numbers.
 
-For each linked issue, delegate to `/mach12:gh-issue-read <issue-number>` so its current body, complete discussion, plans, decisions, and timestamps are available before implementation and quality-review dispatch. If any task-relevant linked issue cannot be read completely, surface the failed issue and error, stop before implementation or specialist dispatch, and report the fix unfinished (no next steps); do not silently continue with reduced authoritative context.
+For each linked issue, get and follow the instructions of `/mach12:gh-issue-read <issue-number>` so its current body, complete discussion, plans, decisions, and timestamps are available before implementation and quality-review dispatch. If any task-relevant linked issue cannot be read completely, surface the failed issue and error, stop before implementation or specialist dispatch, and report the fix unfinished (no next steps); do not silently continue with reduced authoritative context.
 
 ### Classify review cycles for final reporting
 
@@ -172,7 +172,7 @@ Fix only the findings listed above. Do not fix other findings in the review comm
 
 ## Step 5: Commit, document, and choose the next step
 
-Once the fixes are complete, capture the exact pre-commit head, require the final diff to contain only the selected fixes, and delegate commit, push, and progress publication to:
+Once the fixes are complete, capture the exact pre-commit head, require the final diff to contain only the selected fixes, then commit, push, and publish progress by getting and following the instructions of:
 
 ```
 /mach12:push
@@ -180,7 +180,7 @@ Once the fixes are complete, capture the exact pre-commit head, require the fina
 
 Pass the finding-linked before/after explanation and rationale, including the core repair versus tests/supporting work and material complexity when relevant, plus verification and unresolved limitations. Include the exact originating review ID so `push` can preserve both the explanation and this fix cycle's provenance in the durable progress comment. After return, verify local `HEAD`, upstream, and fresh GitHub `headRefOid` converge at the pushed commit with a clean repository. If progress publication fails after a successful push, preserve that commit and reconcile the comment without recommitting or repushing.
 
-After delivering your answer, call `report_scramjet_command_status`: summarize the work you performed in `summary`, then set `status: "completed"`. Include all three selector-visible verification paths:
+After delivering your answer, hand off: summarize the work you performed in `summary`, then set `status: "completed"`. Include all three selector-visible verification paths:
 
 1. `/mach12:pr-review <pr-number>`, `fresh_session: true`, when substantive fixes warrant a complete fresh review.
 2. `/mach12:pr-validation <pr-number>`, `fresh_session: true`, when executable behavioral challenge is warranted.

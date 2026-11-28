@@ -42,6 +42,6 @@ Record each material requirement with its source path. Surface conflicting instr
 
 Return a concise summary organized under the headings above. Distinguish authoritative requirements from fallback evidence, list the inspected source paths, and identify conflicts or missing details that the caller must resolve.
 
-Keep the delegate read-only and non-interactive. Do not choose versions, mutate files, run release steps, or ask the user questions; the caller owns those decisions and actions.
+Keep this helper read-only and non-interactive. Do not choose versions, mutate files, run release steps, or ask the user questions; the caller owns those decisions and actions.
 
 If a source is short and paraphrasing would lose nuance, quote it directly.
