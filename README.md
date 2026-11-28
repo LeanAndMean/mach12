@@ -22,7 +22,7 @@ Claude Code can load it as a plugin (`claude --plugin-dir ~/repos/mach12`, manif
 ## Layout
 
 - `set.yaml`: the set's name (`mach12`) and description.
-- `commands/<name>.md`: one command each, with its next steps and the tools it uses in the frontmatter. Those marked `delegate-only: true` are helpers whose instructions other commands get and follow (Claude Code lists them as commands too).
+- `commands/<name>.md`: one command each, with its next steps and the tools it uses in the frontmatter. Those marked `user-invocable: false` are helpers whose instructions other commands get and follow: Scramjet 2 and Claude Code leave them out of the `/` list (Claude Code also refuses one typed in full). They keep `delegate-only: true`, the form Scramjet 1 reads, beside it.
 - `agents/<name>.md`: one agent each. Tools are named as Claude Code names them (`Read, Grep, Glob, LS, Bash`); Scramjet 2 reads those as its `read`, `grep`, `find`, `ls` and `bash`, and runs agents read-only.
 - `autonomy-defaults.yaml`: the edges that continue on their own and the publications approved without asking, as recommendations a user's settings override.
 

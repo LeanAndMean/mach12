@@ -1,6 +1,7 @@
 ---
 description: Apply the canonical contract for a durable implementation-plan comment
 argument-hint: "<initial|revision>"
+user-invocable: false
 delegate-only: true
 ---
 

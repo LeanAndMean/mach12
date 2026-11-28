@@ -1,5 +1,6 @@
 ---
 description: Locate and surface the project's contribution and release guidance
+user-invocable: false
 delegate-only: true
 allowed-tools:
   - Bash
